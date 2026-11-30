@@ -9,13 +9,13 @@
   <img alt="stack: HTML · CSS · JS · PHP · SQL" src="https://img.shields.io/badge/stack-HTML%20%C2%B7%20CSS%20%C2%B7%20JS%20%C2%B7%20PHP%20%C2%B7%20SQL-3267E9?style=flat-square&labelColor=121B2B">
   <img alt="type: learning" src="https://img.shields.io/badge/type-learning-3267E9?style=flat-square&labelColor=121B2B">
   <a href="../../actions/workflows/ci.yml"><img alt="CI" src="../../actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="license: public" src="https://img.shields.io/badge/license-public-526077?style=flat-square&labelColor=121B2B">
+  <img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-526077?style=flat-square&labelColor=121B2B">
 </p>
 
 **Solutions to the Polish practical exams for the IT technician qualification INF.03 (formerly EE.09 and E.14).**
 Twelve sessions, each in `exams/<qualification>-<year>-<month>-<task>/` split into `sheet/` (the official exam sheet and its materials), `solution/` (the pages) and `answer/` (all queries with comments and their results). Every solution below was run with PHP 8.3 and MariaDB and screenshotted.
 
-## What I practised
+## Features
 
 - **HTML and CSS** page layouts as required by the exam sheets.
 - **PHP with MySQL**: queries and server-side scripts.
@@ -35,6 +35,11 @@ php -S localhost:8080 -t exams/inf03-2022-06-anglers-portal
 ```
 
 Database names, entry pages and query files for every exam are in `exams/exams.json`. `node tools/screenshots.mjs` rebuilds all screenshots.
+
+## Usage
+
+- Read the task in `exams/<exam>/sheet/exam.pdf`, try it, then compare with `solution/` and `answer/`.
+- Run a solution locally as shown in Quick start. Queries in `answer/kwerendy.txt` change data; re-import the dump to start over.
 
 ## Solutions
 
@@ -68,6 +73,7 @@ This README is available in English (default) and [Polish](README.pl.md). Exam p
 | `tools/screenshots.mjs` | Loads each database, serves the solution, saves page and query result screenshots |
 | `tools/queries.mjs` | Parses `kwerendy.txt`; `check` verifies every exam has all its queries |
 | `docs/screenshots/` | Screenshots of the running solutions |
+| `docs/` | Markdown docs in English; `docs/pl/` in Polish |
 
 ## Tests and quality
 
@@ -82,9 +88,16 @@ node tools/screenshots.mjs
 | php -l | PASS (all PHP files) | 2026-11-26 |
 | Queries | PASS (12/12 exams have all queries; every query run on MariaDB, results in `answer/`) | 2026-11-26 |
 | Screenshots | PASS (12/12 solutions run with PHP 8.3 + MariaDB, no PHP errors) | 2026-11-26 |
+| `repo_check.py` (WR gate) | PASS | 2026-11-30 |
+
+## Documentation
+
+- [Deployment](docs/deployment.md): run an exam locally, verify, reset the database.
+- [User guide](docs/user-guide.md)
+- [Technical guide](docs/technical-guide.md)
 
 ## License
 
-No licence file: all rights reserved. Ask before reusing the code. Author: WR.
+Code under the [MIT License](LICENSE); documentation and screenshots under [CC BY 4.0](LICENSE-DOCS.md). The official CKE exam sheets in `exams/*/sheet/` are not covered and remain the property of their owners. Author: WR.
 
 Found a bug or have an idea? [Open an issue](../../issues).
