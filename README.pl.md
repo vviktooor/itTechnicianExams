@@ -9,13 +9,13 @@
   <img alt="stack: HTML · CSS · JS · PHP · SQL" src="https://img.shields.io/badge/stack-HTML%20%C2%B7%20CSS%20%C2%B7%20JS%20%C2%B7%20PHP%20%C2%B7%20SQL-3267E9?style=flat-square&labelColor=121B2B">
   <img alt="typ: nauka" src="https://img.shields.io/badge/typ-nauka-3267E9?style=flat-square&labelColor=121B2B">
   <a href="../../actions/workflows/ci.yml"><img alt="CI" src="../../actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="licencja: publiczne" src="https://img.shields.io/badge/licencja-publiczne-526077?style=flat-square&labelColor=121B2B">
+  <img alt="licencja: MIT" src="https://img.shields.io/badge/licencja-MIT-526077?style=flat-square&labelColor=121B2B">
 </p>
 
 **Rozwiązania praktycznej części egzaminu zawodowego technik informatyk, kwalifikacja INF.03 (dawniej EE.09 i E.14).**
 Dwanaście sesji, każda w `exams/<kwalifikacja>-<rok>-<miesiąc>-<zadanie>/` podzielona na `sheet/` (oficjalny arkusz i materiały), `solution/` (strony) i `answer/` (wszystkie kwerendy z komentarzami i ich wyniki). Każde rozwiązanie poniżej zostało uruchomione na PHP 8.3 i MariaDB i sfotografowane.
 
-## Czego się nauczyłem
+## Funkcje
 
 - **HTML i CSS**: układy stron zgodne z arkuszami egzaminu.
 - **PHP z MySQL**: zapytania i skrypty po stronie serwera.
@@ -35,6 +35,11 @@ php -S localhost:8080 -t exams/inf03-2022-06-anglers-portal
 ```
 
 Nazwy baz, strony startowe i pliki kwerend każdego egzaminu są w `exams/exams.json`. `node tools/screenshots.mjs` odtwarza wszystkie zrzuty.
+
+## Użycie
+
+- Przeczytaj zadanie w `exams/<egzamin>/sheet/exam.pdf`, rozwiąż je, potem porównaj z `solution/` i `answer/`.
+- Uruchom rozwiązanie lokalnie jak w Szybkim starcie. Kwerendy z `answer/kwerendy.txt` zmieniają dane; aby zacząć od nowa, zaimportuj zrzut ponownie.
 
 ## Rozwiązania
 
@@ -68,6 +73,7 @@ Ten README jest po polsku i po [angielsku](README.md) (wersja domyślna). Strony
 | `tools/screenshots.mjs` | Ładuje każdą bazę, uruchamia rozwiązanie, zapisuje zrzuty strony i wyników kwerend |
 | `tools/queries.mjs` | Czyta `kwerendy.txt`; `check` sprawdza, czy każdy egzamin ma wszystkie kwerendy |
 | `docs/screenshots/` | Zrzuty działających rozwiązań |
+| `docs/` | Dokumentacja Markdown po angielsku; `docs/pl/` po polsku |
 
 ## Testy i jakość
 
@@ -82,9 +88,16 @@ node tools/screenshots.mjs
 | php -l | PASS (wszystkie pliki PHP) | 2026-11-26 |
 | Kwerendy | PASS (12/12 egzaminów ma wszystkie kwerendy; każda uruchomiona na MariaDB, wyniki w `answer/`) | 2026-11-26 |
 | Zrzuty ekranu | PASS (12/12 rozwiązań uruchomionych na PHP 8.3 + MariaDB, bez błędów PHP) | 2026-11-26 |
+| `repo_check.py` (bramka WR) | PASS | 2026-11-30 |
+
+## Dokumentacja
+
+- [Wdrożenie](docs/pl/deployment.md): uruchomienie egzaminu lokalnie, weryfikacja, reset bazy.
+- [Instrukcja użytkownika](docs/pl/user-guide.md)
+- [Instrukcja techniczna](docs/pl/technical-guide.md)
 
 ## Licencja
 
-Brak pliku licencji: wszelkie prawa zastrzeżone. Zapytaj przed ponownym użyciem kodu. Autor: WR.
+Kod na [licencji MIT](LICENSE); dokumentacja i zrzuty ekranu na [CC BY 4.0](LICENSE-DOCS.md). Oficjalne arkusze CKE w `exams/*/sheet/` nie są objęte licencją i pozostają własnością ich autorów. Autor: WR.
 
 Znalazłeś błąd albo masz pomysł? [Zgłoś go w Issues](../../issues).
